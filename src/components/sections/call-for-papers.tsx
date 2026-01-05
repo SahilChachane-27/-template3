@@ -1,10 +1,7 @@
-
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { callForPapers } from "@/lib/data";
-import { FileText, BookOpenCheck, ListChecks, Landmark, ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { Button } from "../ui/button";
+import { FileText, ListChecks, Landmark } from "lucide-react";
 
 export function CallForPapers() {
   return (

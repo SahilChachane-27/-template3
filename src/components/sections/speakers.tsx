@@ -1,6 +1,5 @@
-
 import Image from 'next/image';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { speakers } from '@/lib/data';
 
 export function Speakers() {

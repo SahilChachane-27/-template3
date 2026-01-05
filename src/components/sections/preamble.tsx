@@ -15,8 +15,7 @@ export function Preamble() {
             </div>
             <p className="text-lg text-muted-foreground text-justify leading-relaxed">
               {preamble.content}
-            </p>
-          </div>
+            </p>          </div>
         </div>
       </div>
     </section>

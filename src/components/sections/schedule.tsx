@@ -1,5 +1,3 @@
-
-import Image from 'next/image';
 import {
     Table,
     TableBody,
@@ -9,12 +7,9 @@ import {
     TableRow,
   } from "@/components/ui/table"
 import { schedules } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Schedule() {
-    const calendarImage = PlaceHolderImages.find(img => img.id === 'hero-1');
-
-  return (
+    return (
     <section id="schedules" className="py-20 md:py-28 bg-muted/30">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16 max-w-4xl mx-auto">
