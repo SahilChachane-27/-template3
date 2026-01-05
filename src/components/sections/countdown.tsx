@@ -50,11 +50,11 @@ export function Countdown({ targetDate }: CountdownProps) {
 
   if (!timeLeft) {
     return (
-        <div className="flex justify-center gap-4 animate-pulse">
+        <div className="flex justify-center gap-2 md:gap-4 animate-pulse">
             {(['Days', 'Hours', 'Minutes', 'Seconds'] as TimeUnit[]).map(unit => (
-                <div key={unit} className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg p-4 w-28 h-28">
-                    <div className="h-12 w-12 bg-white/20 rounded"></div>
-                    <div className="h-4 w-20 bg-white/20 rounded mt-2"></div>
+                <div key={unit} className="flex flex-col items-center justify-center bg-white/10 backdrop-blur-sm rounded-lg p-2 w-20 h-20 md:p-4 md:w-28 md:h-28">
+                    <div className="h-10 w-10 md:h-12 md:w-12 bg-white/20 rounded"></div>
+                    <div className="h-4 w-16 md:w-20 bg-white/20 rounded mt-2"></div>
                 </div>
             ))}
         </div>
@@ -62,7 +62,7 @@ export function Countdown({ targetDate }: CountdownProps) {
   }
 
   return (
-    <div className="flex justify-center gap-3 md:gap-6">
+    <div className="flex justify-center gap-2 md:gap-4">
       {(Object.keys(timeLeft) as TimeUnit[]).map((unit) => (
         <CountdownItem key={unit} value={timeLeft[unit]} label={unit} />
       ))}

@@ -4,7 +4,6 @@ import { socialLinks, contactInfo, navLinks } from '@/lib/data';
 import * as Icons from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 
 /* ===================== */
 /* Dynamic Lucide Icon   */
@@ -69,7 +68,7 @@ export function Footer() {
             <h2 className="font-headline text-xl md:text-2xl font-bold mb-4 text-primary">
               Quick Links
             </h2>
-            <nav className="grid grid-cols-2 gap-x-8 gap-y-2">
+            <nav className="grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-2">
               {navLinks.map((link) =>
                 link.isDropdown
                   ? link.subLinks?.map((subLink) => (
@@ -109,8 +108,8 @@ export function Footer() {
                       />
                     </div>
                     <div>
-                        <p className="font-semibold text-foreground">{info.title}</p>
-                        <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+                        <p className="font-semibold text-foreground text-sm md:text-base">{info.title}</p>
+                        <p className="text-xs md:text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
                             {info.value}
                         </p>
                     </div>

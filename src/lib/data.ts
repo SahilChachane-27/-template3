@@ -404,8 +404,3 @@ export const publishingPartners = [
     { name: 'Sass', image: getImage('sponsor-sass') },
     { name: 'Pinterest', image: getImage('sponsor-pinterest') },
 ];
-
-
-    
-
-    
