@@ -32,21 +32,21 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
         <div className="max-w-4xl space-y-4 md:space-y-6">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
             {heroData.title}
           </h1>
 
-          <p className="text-base text-slate-200 sm:text-lg md:text-xl max-w-2xl mx-auto">
+          <p className="text-base text-foreground/80 sm:text-lg md:text-xl max-w-2xl mx-auto">
             {heroData.subtitle}
           </p>
 
-          <div className="flex flex-col items-center justify-center gap-2 text-sm sm:text-base md:gap-4 sm:flex-row">
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-md">
+          <div className="flex flex-col items-center justify-center gap-2 text-sm text-foreground sm:text-base md:gap-4 sm:flex-row">
+            <div className="flex items-center gap-2 bg-background/10 backdrop-blur-sm px-3 py-1 rounded-md">
               <CalendarDays className="h-4 w-4 text-primary" />
               <span>{heroData.date}</span>
             </div>
 
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-md">
+            <div className="flex items-center gap-2 bg-background/10 backdrop-blur-sm px-3 py-1 rounded-md">
               <MapPin className="h-4 w-4 text-primary" />
               <span>{heroData.location}</span>
             </div>
@@ -65,7 +65,7 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="border-white bg-transparent text-white hover:bg-white hover:text-black"
+              className="border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background"
             >
               <Link href="/call-for-papers">Submit Paper</Link>
             </Button>

@@ -40,14 +40,14 @@ export function Tickets() {
                     data-ai-hint={bgImage.imageHint}
                 />
             )}
-            <div className="absolute inset-0 bg-primary/90" />
+            <div className="absolute inset-0 bg-blue-900/90" />
             <div className="container relative mx-auto px-4 md:px-6">
                 <div className="text-center mb-12">
                     <h2 className="font-headline text-4xl md:text-5xl font-bold">
-                        <span className="text-accent">Registration</span> Details
+                        <span className="text-white">Registration</span> Details
                     </h2>
-                    <p className="text-lg text-primary-foreground/80 mt-2 max-w-4xl mx-auto">
-                        At least one author must register for each accepted paper to ensure inclusion in the conference proceedings. Registration fee is non-refundable. For detailed guidelines, please <Link href="/registration-guidelines" className='underline hover:text-accent'>click here</Link>.
+                    <p className="text-lg text-white/80 mt-2 max-w-4xl mx-auto">
+                        At least one author must register for each accepted paper to ensure inclusion in the conference proceedings. Registration fee is non-refundable. For detailed guidelines, please <Link href="/registration-guidelines" className='underline hover:text-white'>click here</Link>.
                     </p>
                 </div>
                 <div className="max-w-7xl mx-auto bg-white/10 backdrop-blur-md rounded-lg shadow-lg overflow-hidden border border-white/20">
@@ -55,8 +55,8 @@ export function Tickets() {
                         <TableHeader>
                             <TableRow className="border-b border-white/20">
                                 <TableHead rowSpan={2} className="text-white font-bold text-base md:text-lg align-middle">Registration Type</TableHead>
-                                <TableHead colSpan={2} className="text-accent font-bold text-base md:text-lg text-center">Early Bird</TableHead>
-                                <TableHead colSpan={2} className="text-accent font-bold text-base md:text-lg text-center">Late Bird</TableHead>
+                                <TableHead colSpan={2} className="text-white font-bold text-base md:text-lg text-center">Early Bird</TableHead>
+                                <TableHead colSpan={2} className="text-white font-bold text-base md:text-lg text-center">Late Bird</TableHead>
                             </TableRow>
                              <TableRow className="border-b border-white/20">
                                 <TableHead className="text-white font-semibold text-sm text-center">USD</TableHead>
