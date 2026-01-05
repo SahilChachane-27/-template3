@@ -22,7 +22,7 @@ export function Schedule() {
             <span className="text-primary">Important</span> Dates
           </h2>
           <p className="text-lg text-muted-foreground mt-3">
-            Mark your calendar for these key submission and event dates to ensure you don&apos;t miss any deadlines for SustainTechCon 2026.
+            Mark your calendar for these key submission and event dates to ensure you don't miss any deadlines for SustainTechCon 2026.
           </p>
         </div>
 
