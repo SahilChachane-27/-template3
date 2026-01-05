@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[700px] w-full text-white"
+      className="relative h-screen min-h-[800px] w-full text-white"
     >
       {/* Banner Image */}
       <div className="absolute inset-0">
@@ -24,27 +24,29 @@ export function Hero() {
         />
       </div>
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/60" />
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/50 to-transparent" />
+
 
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
         <div className="max-w-4xl space-y-4 md:space-y-6">
-          <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             {heroData.title}
           </h1>
 
-          <p className="text-base text-slate-200 sm:text-lg md:text-xl">
+          <p className="text-base text-slate-200 sm:text-lg md:text-xl max-w-2xl mx-auto">
             {heroData.subtitle}
           </p>
 
           <div className="flex flex-col items-center justify-center gap-2 text-sm sm:text-base md:gap-4 sm:flex-row">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-md">
               <CalendarDays className="h-4 w-4 text-primary" />
               <span>{heroData.date}</span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-md">
               <MapPin className="h-4 w-4 text-primary" />
               <span>{heroData.location}</span>
             </div>
