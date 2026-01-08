@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { socialLinks, contactInfo, navLinks } from '@/lib/data';
 import * as Icons from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 /* ===================== */
 /* Dynamic Lucide Icon   */
@@ -24,17 +23,13 @@ const Icon = ({
 /* Footer Component      */
 /* ===================== */
 export function Footer() {
-  const bgImage = PlaceHolderImages.find(
-    (img) => img.id === 'testimonials-background'
-  );
-
   return (
     <footer className="bg-secondary text-secondary-foreground py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-12 gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10">
           
           {/* Column 1: About & Logo */}
-          <div className="col-span-12 md:col-span-4 flex flex-col items-start text-left">
+          <div className="col-span-12 md:col-span-4">
              <Image
                 src="/reframed_logo-preview.png"
                 alt="SustainTechCon Logo"
@@ -42,40 +37,36 @@ export function Footer() {
                 height={40}
                 className="h-10 w-40 object-contain invert mb-4"
               />
-              <p className="text-sm text-muted-foreground mb-6">
+              <p className="text-sm text-muted-foreground mb-6 max-w-sm">
                 The premier international conference on sustainable technologies and intelligent systems.
               </p>
-               <div className="flex gap-3 mt-auto">
+               <div className="flex gap-3">
                 {socialLinks.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors p-2 bg-background/50 rounded-md"
+                    aria-label={link.name}
                   >
-                    <Icon
-                      name={link.icon as IconName}
-                      className="h-5 w-5"
-                    />
-                    <span className="sr-only">{link.name}</span>
+                    <Icon name={link.icon as IconName} className="h-5 w-5" />
                   </Link>
                 ))}
               </div>
           </div>
 
-
           {/* Column 2: Quick Links */}
-          <div className="col-span-12 md:col-span-4 flex flex-col items-start text-left">
-            <h2 className="font-headline text-xl md:text-2xl font-bold mb-4 text-primary">
+          <div className="col-span-12 md:col-span-4">
+            <h2 className="font-headline text-xl font-bold mb-4 text-primary">
               Quick Links
             </h2>
-            <nav className="grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-2">
+            <nav className="grid grid-cols-2 gap-x-8 gap-y-2">
               {navLinks.map((link) =>
                 link.isDropdown
                   ? link.subLinks?.map((subLink) => (
                       <Link
                         key={subLink.href}
                         href={subLink.href}
-                        className="text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4 transition-colors whitespace-nowrap py-1"
+                        className="text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4 transition-colors whitespace-nowrap"
                       >
                         {subLink.label}
                       </Link>
@@ -84,7 +75,7 @@ export function Footer() {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4 transition-colors whitespace-nowrap py-1"
+                        className="text-sm text-muted-foreground hover:text-primary hover:underline underline-offset-4 transition-colors whitespace-nowrap"
                       >
                         {link.label}
                       </Link>
@@ -94,8 +85,8 @@ export function Footer() {
           </div>
 
           {/* Column 3: Get in Touch */}
-          <div className="col-span-12 md:col-span-4 flex flex-col items-start text-left">
-            <h2 className="font-headline text-xl md:text-2xl font-bold mb-4 text-primary">
+          <div className="col-span-12 md:col-span-4">
+            <h2 className="font-headline text-xl font-bold mb-4 text-primary">
               Get in Touch
             </h2>
             <div className="space-y-4 w-full">
@@ -108,8 +99,8 @@ export function Footer() {
                       />
                     </div>
                     <div>
-                        <p className="font-semibold text-foreground text-sm md:text-base">{info.title}</p>
-                        <p className="text-xs md:text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+                        <p className="font-semibold text-foreground text-sm">{info.title}</p>
+                        <p className="text-xs text-muted-foreground whitespace-pre-line leading-relaxed">
                             {info.value}
                         </p>
                     </div>
