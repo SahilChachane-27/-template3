@@ -31,7 +31,6 @@ export function Hero() {
 
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/20 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
 
 
       {/* Content */}
