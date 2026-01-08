@@ -40,42 +40,41 @@ export default function PublicationDetailsPage() {
                 We are committed to the highest standards of publication ethics. Authors must ensure their work is original and has not been published elsewhere. Any use of AI-generated content must be clearly disclosed and comply with the publisher's policies.
               </p>
             </div>
-
-            <div className="pt-20">
-                <h2 className="text-3xl font-headline font-bold text-foreground mb-8 text-center">Publishing Partners</h2>
-                <Carousel
-                    opts={{
-                        align: "start",
-                        loop: true,
-                    }}
-                    className="w-full"
-                >
-                    <CarouselContent>
-                        {publishingPartners.map((partner, index) => (
-                            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/5">
-                                <div className="p-1">
-                                    <Card className="overflow-hidden bg-transparent border-0 shadow-none">
-                                        <CardContent className="flex aspect-square items-center justify-center p-4">
-                                            <Image 
-                                                src={partner.image.imageUrl}
-                                                alt={partner.name}
-                                                width={120}
-                                                height={120}
-                                                className="object-contain transition-all duration-300"
-                                                data-ai-hint={partner.image.imageHint}
-                                            />
-                                        </CardContent>
-                                    </Card>
-                                </div>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                    <CarouselPrevious className="ml-12" />
-                    <CarouselNext className="mr-12" />
-                </Carousel>
-            </div>
           </div>
         </div>
+
+        <div className="py-20 bg-muted/30">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-3xl font-headline font-bold text-foreground mb-12 text-center">Publishing Partners</h2>
+            <Carousel
+                opts={{
+                    align: "start",
+                    loop: true,
+                }}
+                className="w-full max-w-6xl mx-auto"
+            >
+                <CarouselContent>
+                    {publishingPartners.map((partner, index) => (
+                        <CarouselItem key={index} className="basis-1/3 md:basis-1/4 lg:basis-1/6">
+                            <div className="p-4 flex justify-center">
+                                <Image 
+                                    src={partner.image.imageUrl}
+                                    alt={partner.name}
+                                    width={120}
+                                    height={60}
+                                    className="object-contain h-16 w-auto grayscale transition-all duration-300 hover:grayscale-0"
+                                    data-ai-hint={partner.image.imageHint}
+                                />
+                            </div>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious className="ml-0" />
+                <CarouselNext className="mr-0" />
+            </Carousel>
+          </div>
+        </div>
+
       </main>
       <Footer />
     </div>
