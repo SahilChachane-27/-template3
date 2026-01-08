@@ -11,6 +11,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Landmark, FileText, Scale } from "lucide-react";
 
 export default function PublicationDetailsPage() {
 
@@ -24,21 +25,52 @@ export default function PublicationDetailsPage() {
               <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Publication Details</h1>
             </div>
             
-            <div className="prose lg:prose-xl max-w-none text-muted-foreground space-y-6 text-justify">
+            <div className="prose lg:prose-xl max-w-none text-muted-foreground space-y-6 text-justify mb-16">
               <p>
                 {callForPapers.publicationDetails.description}
               </p>
-              <p>
-                To ensure maximum visibility and impact for your research, selected high-quality papers will be published in proceedings indexed by <span className="font-semibold text-primary">{callForPapers.publicationDetails.indexing}</span>.
-              </p>
-              <h2 className="text-2xl font-headline font-bold text-foreground">Review Process</h2>
-              <p>
-                All submitted papers will undergo a rigorous <span className="font-semibold">double-blind peer review</span> process by at least two independent reviewers. Submissions are checked for originality and plagiarism using industry-standard tools. Final acceptance is contingent on incorporating reviewer feedback and adhering to all formatting guidelines.
-              </p>
-              <h2 className="text-2xl font-headline font-bold text-foreground">Ethical Guidelines</h2>
-              <p>
-                We are committed to the highest standards of publication ethics. Authors must ensure their work is original and has not been published elsewhere. Any use of AI-generated content must be clearly disclosed and comply with the publisher's policies.
-              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <Card className="shadow-lg hover:shadow-xl transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                      <Landmark className="h-6 w-6 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-headline font-bold">Indexing</h3>
+                  </div>
+                  <p className="text-muted-foreground text-sm">
+                    To ensure maximum visibility and impact for your research, selected high-quality papers will be published in proceedings indexed by <span className="font-semibold text-primary">{callForPapers.publicationDetails.indexing}</span>.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="shadow-lg hover:shadow-xl transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                      <FileText className="h-6 w-6 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-headline font-bold">Review Process</h3>
+                  </div>
+                  <p className="text-muted-foreground text-sm">
+                    All submitted papers will undergo a rigorous <span className="font-semibold">double-blind peer review</span> process. Submissions are checked for originality and plagiarism using industry-standard tools.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="shadow-lg hover:shadow-xl transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                      <Scale className="h-6 w-6 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-headline font-bold">Ethical Guidelines</h3>
+                  </div>
+                  <p className="text-muted-foreground text-sm">
+                    We are committed to the highest standards of publication ethics. Authors must ensure their work is original. Any use of AI-generated content must be clearly disclosed.
+                  </p>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
