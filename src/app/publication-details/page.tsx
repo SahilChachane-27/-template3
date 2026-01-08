@@ -52,16 +52,16 @@ export default function PublicationDetailsPage() {
                 >
                     <CarouselContent>
                         {publishingPartners.map((partner, index) => (
-                            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/4">
+                            <CarouselItem key={index} className="basis-1/2 md:basis-1/3 lg:basis-1/5">
                                 <div className="p-1">
-                                    <Card className="overflow-hidden bg-muted/50 border-0">
-                                        <CardContent className="flex aspect-[4/3] items-center justify-center p-4">
+                                    <Card className="overflow-hidden bg-transparent border-0 shadow-none">
+                                        <CardContent className="flex aspect-square items-center justify-center p-4">
                                             <Image 
                                                 src={partner.image.imageUrl}
                                                 alt={partner.name}
-                                                width={150}
-                                                height={100}
-                                                className="object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                                                width={120}
+                                                height={120}
+                                                className="object-contain transition-all duration-300"
                                                 data-ai-hint={partner.image.imageHint}
                                             />
                                         </CardContent>
