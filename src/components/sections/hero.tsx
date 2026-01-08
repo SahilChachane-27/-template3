@@ -13,7 +13,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[700px] md:min-h-[800px] w-full text-white"
+      className="relative h-screen min-h-[700px] md:min-h-[800px] w-full flex items-center justify-center text-white"
     >
       {/* Banner Image */}
       <div className="absolute inset-0">
@@ -35,47 +35,49 @@ export function Hero() {
 
 
       {/* Content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
-        <div className="max-w-4xl space-y-4 md:space-y-6">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
-            {heroData.title}
-          </h1>
+      <div className="relative z-10 flex flex-col items-center justify-center p-4 w-full">
+         <div className="max-w-4xl w-full bg-black/20 backdrop-blur-lg rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl">
+            <div className="space-y-4 md:space-y-6 text-center md:text-left">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
+                {heroData.title}
+              </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
-            {heroData.subtitle}
-          </p>
+              <p className="text-base sm:text-lg md:text-xl text-white/80">
+                {heroData.subtitle}
+              </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base md:gap-4 text-white/90">
-            <div className="flex items-center gap-2 bg-background/30 backdrop-blur-sm px-3 py-1.5 rounded-md shadow">
-              <CalendarDays className="h-4 w-4 text-accent" />
-              <span className="font-semibold">{heroData.date}</span>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-sm sm:text-base md:gap-4 text-white/90">
+                <div className="flex items-center gap-2 backdrop-blur-sm px-3 py-1.5 rounded-md">
+                  <CalendarDays className="h-4 w-4 text-accent" />
+                  <span className="font-semibold">{heroData.date}</span>
+                </div>
+
+                <div className="flex items-center gap-2 backdrop-blur-sm px-3 py-1.5 rounded-md">
+                  <MapPin className="h-4 w-4 text-accent" />
+                  <span className="font-semibold">{heroData.location}</span>
+                </div>
+              </div>
+
+              <div className="py-4 md:py-6">
+                <Countdown targetDate={heroData.countdownTarget} />
+              </div>
+
+              <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                <Button asChild size="lg">
+                  <Link href="/registration">Register Now</Link>
+                </Button>
+
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-white/50 bg-white/20 text-white hover:bg-white hover:text-primary backdrop-blur-sm"
+                >
+                  <Link href="/call-for-papers">Submit Paper</Link>
+                </Button>
+              </div>
             </div>
-
-            <div className="flex items-center gap-2 bg-background/30 backdrop-blur-sm px-3 py-1.5 rounded-md shadow">
-              <MapPin className="h-4 w-4 text-accent" />
-              <span className="font-semibold">{heroData.location}</span>
-            </div>
           </div>
-
-          <div className="py-4 md:py-6">
-            <Countdown targetDate={heroData.countdownTarget} />
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button asChild size="lg">
-              <Link href="/registration">Register Now</Link>
-            </Button>
-
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white/50 bg-white/20 text-white hover:bg-white hover:text-primary backdrop-blur-sm"
-            >
-              <Link href="/call-for-papers">Submit Paper</Link>
-            </Button>
-          </div>
-        </div>
       </div>
     </section>
   );
