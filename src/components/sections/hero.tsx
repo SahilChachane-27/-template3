@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, MapPin } from "lucide-react";
+import { CalendarDays, MapPin, Ticket, FileText, ChevronDown } from "lucide-react";
 
 import { heroData } from "@/lib/data";
 import { Countdown } from "./countdown";
@@ -13,70 +13,105 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[700px] md:min-h-[800px] w-full flex items-center justify-center text-white"
+      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-background"
     >
-      {/* Banner Image */}
-      <div className="absolute inset-0">
+      {/* Background Image Layer with parallax-like feel */}
+      <div className="absolute inset-0 z-0">
         {heroImage && (
-            <Image
+          <Image
             src={heroImage.imageUrl}
-            alt="Hero Banner"
+            alt="Conference Background"
             fill
             priority
-            className="object-cover"
+            className="object-cover object-center scale-105"
             data-ai-hint={heroImage.imageHint}
-            />
+          />
         )}
+        {/* Layered overlays for depth and legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/40 to-background" />
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/20 to-transparent" />
+      {/* Content Container */}
+      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center pt-24 pb-12">
+        <div className="max-w-5xl w-full text-center space-y-8 md:space-y-12">
+          
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-white text-xs md:text-sm font-bold tracking-widest uppercase animate-in fade-in slide-in-from-top-4 duration-700">
+            <span className="flex h-2 w-2 rounded-full bg-accent animate-pulse" />
+            1st International Conference
+          </div>
 
+          {/* Main Headline */}
+          <div className="space-y-4 md:space-y-6">
+            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-white leading-[0.9] drop-shadow-2xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
+              SUSTAIN<br />
+              <span className="text-accent">TECHCON</span>
+            </h1>
+            <p className="text-lg sm:text-xl md:text-2xl text-white/90 font-medium max-w-3xl mx-auto leading-relaxed px-4">
+              {heroData.subtitle}
+            </p>
+          </div>
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center p-4 w-full">
-         <div className="max-w-4xl w-full bg-black/20 backdrop-blur-lg rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl">
-            <div className="space-y-4 md:space-y-6 text-center md:text-left">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
-                {heroData.title}
-              </h1>
-
-              <p className="text-base sm:text-lg md:text-xl text-white/80">
-                {heroData.subtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-sm sm:text-base md:gap-4 text-white/90">
-                <div className="flex items-center gap-2 backdrop-blur-sm px-3 py-1.5 rounded-md">
-                  <CalendarDays className="h-4 w-4 text-accent" />
-                  <span className="font-semibold">{heroData.date}</span>
-                </div>
-
-                <div className="flex items-center gap-2 backdrop-blur-sm px-3 py-1.5 rounded-md">
-                  <MapPin className="h-4 w-4 text-accent" />
-                  <span className="font-semibold">{heroData.location}</span>
-                </div>
+          {/* Info Grid */}
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 text-white py-4">
+            <div className="flex flex-col items-center gap-2 group">
+              <div className="p-3 rounded-2xl bg-white/5 border border-white/10 group-hover:bg-accent/20 group-hover:border-accent/40 transition-all duration-300">
+                <CalendarDays className="h-7 w-7 text-accent" />
               </div>
-
-              <div className="py-4 md:py-6">
-                <Countdown targetDate={heroData.countdownTarget} />
+              <div className="text-center">
+                <p className="text-[10px] text-white/50 font-black uppercase tracking-widest mb-0.5">Dates</p>
+                <p className="text-lg font-bold">{heroData.date}</p>
               </div>
+            </div>
 
-              <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
-                <Button asChild size="lg">
-                  <Link href="/registration">Register Now</Link>
-                </Button>
-
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-white/50 bg-white/20 text-white hover:bg-white hover:text-primary backdrop-blur-sm"
-                >
-                  <Link href="/call-for-papers">Submit Paper</Link>
-                </Button>
+            <div className="flex flex-col items-center gap-2 group">
+              <div className="p-3 rounded-2xl bg-white/5 border border-white/10 group-hover:bg-accent/20 group-hover:border-accent/40 transition-all duration-300">
+                <MapPin className="h-7 w-7 text-accent" />
+              </div>
+              <div className="text-center">
+                <p className="text-[10px] text-white/50 font-black uppercase tracking-widest mb-0.5">Venue</p>
+                <p className="text-lg font-bold">{heroData.location}</p>
               </div>
             </div>
           </div>
+
+          {/* Countdown Section */}
+          <div className="pt-4 md:pt-8 animate-in fade-in duration-1000 delay-300">
+            <p className="text-[10px] md:text-xs font-black text-white/40 uppercase tracking-[0.4em] mb-6">Countdown to Kickoff</p>
+            <Countdown targetDate={heroData.countdownTarget} />
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8 md:pt-12">
+            <Button asChild size="lg" className="h-14 px-10 rounded-full text-base font-bold shadow-2xl shadow-primary/40 hover:scale-105 transition-transform">
+              <Link href="/registration">
+                <Ticket className="mr-2 h-5 w-5" />
+                Register Now
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-14 px-10 rounded-full border-white/30 bg-white/5 text-white hover:bg-white hover:text-primary backdrop-blur-md text-base font-bold shadow-xl hover:scale-105 transition-transform"
+            >
+              <Link href="/call-for-papers">
+                <FileText className="mr-2 h-5 w-5" />
+                Submit Paper
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Decorative Bottom Gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
+      
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+        <ChevronDown className="h-8 w-8 text-white/30" />
       </div>
     </section>
   );
