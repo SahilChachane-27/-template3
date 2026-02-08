@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useDoc, useFirestore } from '@/firebase';
@@ -16,7 +17,7 @@ export default function AdminOverview() {
   
   const configDocRef = useMemo(() => {
     if (!firestore) return null;
-    return doc(firestore, 'config', 'main');
+    return doc(firestore, 'stc_admin_config', 'settings');
   }, [firestore]);
 
   const { data: config, loading } = useDoc(configDocRef);
@@ -43,7 +44,7 @@ export default function AdminOverview() {
       await setDoc(configDocRef, formData, { merge: true });
       toast({
         title: "Settings Saved",
-        description: "General conference details have been updated successfully.",
+        description: "STC Admin configuration has been updated.",
       });
     } catch (error: any) {
       toast({
@@ -69,8 +70,8 @@ export default function AdminOverview() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-black font-headline tracking-tight">Conference Settings</h1>
-        <p className="text-muted-foreground mt-2">Manage global conference information and countdown details.</p>
+        <h1 className="text-3xl font-black font-headline tracking-tight">STC Admin Settings</h1>
+        <p className="text-muted-foreground mt-2">Manage STC global details and event status.</p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-8">
@@ -80,7 +81,7 @@ export default function AdminOverview() {
               <Settings className="w-5 h-5 text-primary" />
               <CardTitle>Core Details</CardTitle>
             </div>
-            <CardDescription>Main identity and messaging for the website.</CardDescription>
+            <CardDescription>Configure identity and messaging for STC 2026.</CardDescription>
           </CardHeader>
           <CardContent className="p-6 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -119,7 +120,7 @@ export default function AdminOverview() {
                 id="subtitle" 
                 value={formData.subtitle || ''} 
                 onChange={(e) => setFormData({...formData, subtitle: e.target.value})} 
-                placeholder="Brief description for the hero section..."
+                placeholder="Brief description for the landing page..."
                 className="min-h-[100px]"
               />
             </div>
@@ -140,7 +141,7 @@ export default function AdminOverview() {
               <div className="space-y-2">
                 <Label htmlFor="countdown" className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-muted-foreground" />
-                  Countdown Target (ISO String)
+                  Countdown Target (ISO)
                 </Label>
                 <Input 
                   id="countdown" 
@@ -156,7 +157,7 @@ export default function AdminOverview() {
         <div className="flex justify-end">
           <Button type="submit" size="lg" className="px-8 font-bold gap-2 shadow-xl hover:scale-105 transition-all">
             <Save className="w-5 h-5" />
-            Save Changes
+            Update STC Settings
           </Button>
         </div>
       </form>

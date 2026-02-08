@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useCollection, useFirestore } from '@/firebase';
@@ -16,7 +17,7 @@ export default function TicketManagement() {
   
   const ticketsRef = useMemo(() => {
     if (!firestore) return null;
-    return collection(firestore, 'tickets');
+    return collection(firestore, 'stc_admin_tickets');
   }, [firestore]);
 
   const { data: tickets, loading } = useCollection(ticketsRef);
@@ -52,19 +53,19 @@ export default function TicketManagement() {
 
     try {
       localTickets.forEach(ticket => {
-        const docRef = doc(firestore, 'tickets', ticket.id);
+        const docRef = doc(firestore, 'stc_admin_tickets', ticket.id);
         const { id, ...data } = ticket;
         batch.set(docRef, data, { merge: true });
       });
       await batch.commit();
       toast({
-        title: "All Saved",
-        description: "Registration fees have been updated.",
+        title: "STC Pricing Updated",
+        description: "Registration fees have been synchronized with STC Admin collections.",
       });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error Saving",
+        title: "Sync Error",
         description: error.message,
       });
     } finally {
@@ -79,8 +80,8 @@ export default function TicketManagement() {
       const snapshot = await getDocs(ticketsRef);
       if (!snapshot.empty) {
         toast({
-          title: "Notice",
-          description: "Data already exists. Initialization skipped.",
+          title: "STC Notice",
+          description: "STC Admin ticket collection already populated.",
         });
         return;
       }
@@ -88,18 +89,18 @@ export default function TicketManagement() {
       const batch = writeBatch(firestore);
       defaultTickets.forEach((t, i) => {
         const id = `ticket-${i}`;
-        const docRef = doc(firestore, 'tickets', id);
+        const docRef = doc(firestore, 'stc_admin_tickets', id);
         batch.set(docRef, t);
       });
       await batch.commit();
       toast({
-        title: "Initialized",
-        description: "Default ticket types have been loaded.",
+        title: "STC Initialized",
+        description: "STC Admin ticket collections have been seeded.",
       });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error Initializing",
+        title: "Init Error",
         description: error.message,
       });
     }
@@ -118,17 +119,17 @@ export default function TicketManagement() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black font-headline tracking-tight">Registration Fees</h1>
-          <p className="text-muted-foreground mt-2">Update pricing for early and late bird categories.</p>
+          <h1 className="text-3xl font-black font-headline tracking-tight">STC Registration Fees</h1>
+          <p className="text-muted-foreground mt-2">Manage pricing within STC Admin Collections.</p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="outline" onClick={handleInitialize} className="gap-2">
             <RefreshCw className="w-4 h-4" />
-            Seed Defaults
+            Seed STC Data
           </Button>
           <Button onClick={handleSaveAll} disabled={saving} className="gap-2 font-bold shadow-lg">
             <Save className="w-4 h-4" />
-            {saving ? "Saving..." : "Save Changes"}
+            {saving ? "Saving..." : "Save STC Changes"}
           </Button>
         </div>
       </div>
@@ -137,7 +138,7 @@ export default function TicketManagement() {
         <CardHeader className="bg-primary/5 border-b">
           <div className="flex items-center gap-3">
             <TicketIcon className="w-5 h-5 text-primary" />
-            <CardTitle>Pricing Matrix</CardTitle>
+            <CardTitle>STC Pricing Matrix</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="p-0">
@@ -188,7 +189,7 @@ export default function TicketManagement() {
               {localTickets.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={5} className="h-40 text-center text-muted-foreground italic">
-                    No tickets found. Click "Seed Defaults" to initialize.
+                    No STC tickets found. Seed data to begin.
                   </TableCell>
                 </TableRow>
               )}

@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "ConferenceConfig": {
@@ -46,13 +47,13 @@
     "providers": ["password"]
   },
   "firestore": {
-    "/config/main": {
+    "/stc_admin_config/settings": {
       "schema": "ConferenceConfig",
-      "description": "Global conference configuration."
+      "description": "Global conference configuration stored in STC Admin settings."
     },
-    "/tickets/{ticketId}": {
+    "/stc_admin_tickets/{ticketId}": {
       "schema": "Ticket",
-      "description": "List of available ticket types."
+      "description": "List of available ticket types managed via STC Admin."
     }
   }
 }
