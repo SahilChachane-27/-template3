@@ -15,7 +15,7 @@ export function Hero() {
       id="home"
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-background"
     >
-      {/* Background Image Layer with parallax-like feel */}
+      {/* Background Image Layer */}
       <div className="absolute inset-0 z-0">
         {heroImage && (
           <Image
@@ -29,7 +29,6 @@ export function Hero() {
         )}
         {/* Layered overlays for depth and legibility */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/40 to-background" />
-        <div className="absolute inset-0 bg-black/20" />
       </div>
 
       {/* Content Container */}
