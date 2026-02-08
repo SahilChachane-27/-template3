@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "ConferenceConfig": {
+      "title": "ConferenceConfig",
+      "description": "General settings for the conference website.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" },
+        "countdownTarget": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "date", "location"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "Definition of a registration ticket type.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "earlyBird": {
+          "type": "object",
+          "properties": {
+            "usd": { "type": "string" },
+            "inr": { "type": "string" }
+          }
+        },
+        "lateBird": {
+          "type": "object",
+          "properties": {
+            "usd": { "type": "string" },
+            "inr": { "type": "string" }
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["type", "earlyBird", "lateBird"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/config/main": {
+      "schema": "ConferenceConfig",
+      "description": "Global conference configuration."
+    },
+    "/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "List of available ticket types."
+    }
+  }
+}
