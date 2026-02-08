@@ -7,11 +7,9 @@ import { useAuth, useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { 
   LayoutDashboard, 
-  Settings, 
   Ticket, 
   LogOut, 
   Menu,
-  X,
   User as UserIcon,
   ShieldCheck
 } from 'lucide-react';
@@ -21,7 +19,6 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const menuItems = [
   { label: 'Overview', href: '/admin', icon: LayoutDashboard },
-  { label: 'Conference Settings', href: '/admin/settings', icon: Settings },
   { label: 'Registration Fees', href: '/admin/tickets', icon: Ticket },
 ];
 
