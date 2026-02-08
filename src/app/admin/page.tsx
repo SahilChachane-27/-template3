@@ -8,12 +8,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { useState, useEffect } from 'react';
-import { Save, Calendar, MapPin, Type, FileText } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import { Save, Calendar, MapPin, Type, FileText, Settings } from 'lucide-react';
 
 export default function AdminOverview() {
   const firestore = useFirestore();
-  const configDocRef = firestore ? doc(firestore, 'config', 'main') : null;
+  
+  const configDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'config', 'main');
+  }, [firestore]);
+
   const { data: config, loading } = useDoc(configDocRef);
   const [formData, setFormData] = useState<any>({
     title: '',
@@ -50,13 +55,15 @@ export default function AdminOverview() {
   };
 
   if (loading) {
-    return <div className="animate-pulse space-y-4">
-      <div className="h-8 w-48 bg-muted rounded"></div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="h-64 bg-muted rounded"></div>
-        <div className="h-64 bg-muted rounded"></div>
+    return (
+      <div className="animate-pulse space-y-4">
+        <div className="h-8 w-48 bg-muted rounded"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="h-64 bg-muted rounded"></div>
+          <div className="h-64 bg-muted rounded"></div>
+        </div>
       </div>
-    </div>;
+    );
   }
 
   return (
@@ -84,7 +91,7 @@ export default function AdminOverview() {
                 </Label>
                 <Input 
                   id="title" 
-                  value={formData.title} 
+                  value={formData.title || ''} 
                   onChange={(e) => setFormData({...formData, title: e.target.value})} 
                   placeholder="e.g. SustainTechCon 2026"
                 />
@@ -96,7 +103,7 @@ export default function AdminOverview() {
                 </Label>
                 <Input 
                   id="date" 
-                  value={formData.date} 
+                  value={formData.date || ''} 
                   onChange={(e) => setFormData({...formData, date: e.target.value})} 
                   placeholder="e.g. 6–7 March 2026"
                 />
@@ -110,7 +117,7 @@ export default function AdminOverview() {
               </Label>
               <Textarea 
                 id="subtitle" 
-                value={formData.subtitle} 
+                value={formData.subtitle || ''} 
                 onChange={(e) => setFormData({...formData, subtitle: e.target.value})} 
                 placeholder="Brief description for the hero section..."
                 className="min-h-[100px]"
@@ -125,7 +132,7 @@ export default function AdminOverview() {
                 </Label>
                 <Input 
                   id="location" 
-                  value={formData.location} 
+                  value={formData.location || ''} 
                   onChange={(e) => setFormData({...formData, location: e.target.value})} 
                   placeholder="Full venue address"
                 />
@@ -147,7 +154,7 @@ export default function AdminOverview() {
         </Card>
 
         <div className="flex justify-end">
-          <Button size="lg" className="px-8 font-bold gap-2 shadow-xl hover:scale-105 transition-all">
+          <Button type="submit" size="lg" className="px-8 font-bold gap-2 shadow-xl hover:scale-105 transition-all">
             <Save className="w-5 h-5" />
             Save Changes
           </Button>
@@ -156,5 +163,3 @@ export default function AdminOverview() {
     </div>
   );
 }
-
-import { Settings } from 'lucide-react';

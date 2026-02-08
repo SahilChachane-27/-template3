@@ -1,19 +1,24 @@
 'use client';
 
 import { useCollection, useFirestore } from '@/firebase';
-import { collection, doc, writeBatch, getDocs, setDoc } from 'firebase/firestore';
+import { collection, doc, writeBatch, getDocs } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { useState, useEffect } from 'react';
-import { Save, RefreshCw, Plus, Trash2, Ticket as TicketIcon } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import { Save, RefreshCw, Ticket as TicketIcon } from 'lucide-react';
 import { tickets as defaultTickets } from '@/lib/data';
 
 export default function TicketManagement() {
   const firestore = useFirestore();
-  const ticketsRef = firestore ? collection(firestore, 'tickets') : null;
+  
+  const ticketsRef = useMemo(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'tickets');
+  }, [firestore]);
+
   const { data: tickets, loading } = useCollection(ticketsRef);
   const [localTickets, setLocalTickets] = useState<any[]>([]);
   const [saving, setSaving] = useState(false);
@@ -101,10 +106,12 @@ export default function TicketManagement() {
   };
 
   if (loading) {
-    return <div className="space-y-4 animate-pulse">
-      <div className="h-8 w-64 bg-muted rounded"></div>
-      <div className="h-[400px] bg-muted rounded"></div>
-    </div>;
+    return (
+      <div className="space-y-4 animate-pulse">
+        <div className="h-8 w-64 bg-muted rounded"></div>
+        <div className="h-[400px] bg-muted rounded"></div>
+      </div>
+    );
   }
 
   return (
