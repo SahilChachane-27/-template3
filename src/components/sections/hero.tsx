@@ -1,13 +1,33 @@
+'use client';
+
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, MapPin, Ticket, FileText, ChevronDown } from "lucide-react";
 
-import { heroData } from "@/lib/data";
+import { heroData as staticHeroData } from "@/lib/data";
 import { Countdown } from "./countdown";
 import { Button } from "../ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useDoc, useFirestore } from "@/firebase";
+import { doc } from "firebase/firestore";
+import { useMemo } from "react";
 
 export function Hero() {
+  const firestore = useFirestore();
+  
+  const configDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'stc_admin_config', 'settings');
+  }, [firestore]);
+
+  const { data: remoteHeroData, loading } = useDoc(configDocRef);
+  
+  // Merge remote data with static defaults
+  const data = {
+    ...staticHeroData,
+    ...(remoteHeroData || {})
+  };
+
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-1');
 
   return (
@@ -44,11 +64,11 @@ export function Hero() {
           {/* Main Headline */}
           <div className="space-y-4 md:space-y-6">
             <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-white leading-[0.9] drop-shadow-2xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
-              SUSTAIN<br />
-              <span className="text-accent">TECHCON</span>
+              {data.title.split(' ')[0]}<br />
+              <span className="text-accent">{data.title.split(' ').slice(1).join(' ')}</span>
             </h1>
             <p className="text-lg sm:text-xl md:text-2xl text-white/90 font-medium max-w-3xl mx-auto leading-relaxed px-4">
-              {heroData.subtitle}
+              {data.subtitle}
             </p>
           </div>
 
@@ -60,7 +80,7 @@ export function Hero() {
               </div>
               <div className="text-center">
                 <p className="text-[10px] text-white/50 font-black uppercase tracking-widest mb-0.5">Dates</p>
-                <p className="text-lg font-bold">{heroData.date}</p>
+                <p className="text-lg font-bold">{data.date}</p>
               </div>
             </div>
 
@@ -70,7 +90,7 @@ export function Hero() {
               </div>
               <div className="text-center">
                 <p className="text-[10px] text-white/50 font-black uppercase tracking-widest mb-0.5">Venue</p>
-                <p className="text-lg font-bold">{heroData.location}</p>
+                <p className="text-lg font-bold">{data.location}</p>
               </div>
             </div>
           </div>
@@ -78,7 +98,7 @@ export function Hero() {
           {/* Countdown Section */}
           <div className="pt-4 md:pt-8 animate-in fade-in duration-1000 delay-300">
             <p className="text-[10px] md:text-xs font-black text-white/40 uppercase tracking-[0.4em] mb-6">Countdown to Kickoff</p>
-            <Countdown targetDate={heroData.countdownTarget} />
+            <Countdown targetDate={data.countdownTarget} />
           </div>
 
           {/* CTA Buttons */}

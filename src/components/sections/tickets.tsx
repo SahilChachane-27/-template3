@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { tickets } from '@/lib/data';
+import { tickets as staticTickets } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import {
@@ -15,10 +15,23 @@ import {
     AlertDialogTitle,
   } from "@/components/ui/alert-dialog"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import { useCollection, useFirestore } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 export function Tickets() {
     const [dialogOpen, setDialogOpen] = useState(false);
     const [selectedTicket, setSelectedTicket] = useState('');
+    const firestore = useFirestore();
+
+    const ticketsRef = useMemo(() => {
+        if (!firestore) return null;
+        return collection(firestore, 'stc_admin_tickets');
+    }, [firestore]);
+
+    const { data: remoteTickets, loading } = useCollection(ticketsRef);
+
+    // Use remote data if available and not empty, otherwise fallback to static
+    const activeTickets = remoteTickets && remoteTickets.length > 0 ? remoteTickets : staticTickets;
 
     const handleGetTicket = (ticketType: string) => {
         setSelectedTicket(ticketType);
@@ -64,8 +77,8 @@ export function Tickets() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {tickets.map((ticket) => (
-                                <TableRow key={ticket.type} className="border-0">
+                            {activeTickets.map((ticket: any) => (
+                                <TableRow key={ticket.type || ticket.id} className="border-0">
                                     <TableCell className="font-headline text-base md:text-lg font-semibold text-white">{ticket.type}</TableCell>
                                     <TableCell className="font-bold text-base text-white text-center">
                                         {ticket.earlyBird.usd}
